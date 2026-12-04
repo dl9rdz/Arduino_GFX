@@ -1,9 +1,4 @@
-/*
- * start rewrite from:
- * https://github.com/adafruit/Adafruit-GFX-Library.git
- */
-#ifndef _ARDUINO_ST7796_H_
-#define _ARDUINO_ST7796_H_
+#pragma once
 
 #include "../Arduino_GFX.h"
 #include "../Arduino_TFT.h"
@@ -108,6 +103,7 @@ public:
       uint8_t col_offset1 = 0, uint8_t row_offset1 = 0, uint8_t col_offset2 = 0, uint8_t row_offset2 = 0);
 
   bool begin(int32_t speed = GFX_NOT_DEFINED) override;
+  bool begin(int32_t speed, int32_t mode);
 
   void setRotation(uint8_t r) override;
 
@@ -122,5 +118,3 @@ protected:
 
 private:
 };
-
-#endif

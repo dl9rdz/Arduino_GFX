@@ -1,17 +1,24 @@
-/*
-   Arduino Watch Lite Version
-   You may find full version at: https://github.com/moononournation/ArduinoWatch
-*/
+/*******************************************************************************
+   Arduino Analog Clock example (sync time with NTP server)
+ ******************************************************************************/
+
+const char *SSID_NAME = "YourAP";
+const char *SSID_PASSWORD = "PleaseInputYourPasswordHere";
+const long gmtOffset_sec = 8 * 60 * 60; // timezone
 
 /*******************************************************************************
  * Start of Arduino_GFX setting
  *
  * Arduino_GFX try to find the settings depends on selected board in Arduino IDE
  * Or you can define the display dev kit not in the board list
- * Defalult pin list for non display dev kit:
+ * Default pin list for non display dev kit:
  * Arduino Nano, Micro and more: CS:  9, DC:  8, RST:  7, BL:  6, SCK: 13, MOSI: 11, MISO: 12
  * ESP32 various dev board     : CS:  5, DC: 27, RST: 33, BL: 22, SCK: 18, MOSI: 23, MISO: nil
- * ESP32-C3 various dev board  : CS:  7, DC:  2, RST:  1, BL:  3, SCK:  4, MOSI:  6, MISO: nil
+ * ESP32-C2/3 various dev board: CS:  7, DC:  2, RST:  1, BL:  3, SCK:  4, MOSI:  6, MISO: nil
+ * ESP32-C5 various dev board  : CS: 23, DC: 24, RST: 25, BL: 26, SCK: 10, MOSI:  8, MISO: nil
+ * ESP32-C6 various dev board  : CS: 18, DC: 22, RST: 23, BL: 15, SCK: 21, MOSI: 19, MISO: nil
+ * ESP32-H2 various dev board  : CS:  0, DC: 12, RST:  8, BL: 22, SCK: 10, MOSI: 25, MISO: nil
+ * ESP32-P4 various dev board  : CS: 26, DC: 27, RST: 25, BL: 24, SCK: 36, MOSI: 32, MISO: nil
  * ESP32-S2 various dev board  : CS: 34, DC: 38, RST: 33, BL: 21, SCK: 36, MOSI: 35, MISO: nil
  * ESP32-S3 various dev board  : CS: 40, DC: 41, RST: 42, BL: 48, SCK: 36, MOSI: 35, MISO: nil
  * ESP8266 various dev board   : CS: 15, DC:  4, RST:  2, BL:  5, SCK: 14, MOSI: 13, MISO: 12
@@ -43,6 +50,30 @@ Arduino_GFX *gfx = new Arduino_ILI9341(bus, DF_GFX_RST, 0 /* rotation */, false 
  * End of Arduino_GFX setting
  ******************************************************************************/
 
+#include <WiFi.h>
+
+void setClock()
+{
+  configTime(0, 0, "time1.google.com", "pool.ntp.org");
+
+  Serial.print("Waiting for NTP time sync: ");
+  time_t nowSecs = time(nullptr);
+  while (nowSecs < 8 * 3600 * 2)
+  {
+    delay(500);
+    Serial.print(".");
+    yield();
+    nowSecs = time(nullptr);
+  }
+
+  Serial.println();
+  struct tm timeinfo;
+  gmtime_r(&nowSecs, &timeinfo);
+  Serial.print("Current time: ");
+  char buf[26];
+  Serial.println(asctime_r(&timeinfo, buf));
+}
+
 #define BACKGROUND RGB565_BLACK
 #define MARK_COLOR RGB565_WHITE
 #define SUBMARK_COLOR RGB565_DARKGREY // RGB565_LIGHTGREY
@@ -55,12 +86,6 @@ Arduino_GFX *gfx = new Arduino_ILI9341(bus, DF_GFX_RST, 0 /* rotation */, false 
 #define SIXTIETH_RADIAN 0.10471976
 #define TWELFTH_RADIAN 0.52359878
 #define RIGHT_ANGLE_RADIAN 1.5707963
-
-static uint8_t conv2d(const char *p)
-{
-  uint8_t v = 0;
-  return (10 * (*p - '0')) + (*++p - '0');
-}
 
 static int16_t w, h, center;
 static int16_t hHandLen, mHandLen, sHandLen, markLen;
@@ -122,9 +147,14 @@ void setup(void)
       center - (markLen * 2 / 3), center,
       center - (markLen / 2), center);
 
-  hh = conv2d(__TIME__);
-  mm = conv2d(__TIME__ + 3);
-  ss = conv2d(__TIME__ + 6);
+  WiFi.begin(SSID_NAME, SSID_PASSWORD);
+  while (WiFi.status() != WL_CONNECTED)
+  {
+    Serial.print('.');
+    delay(500);
+  }
+
+  setClock();
 
   targetTime = ((millis() / 1000) + 1) * 1000;
 }
@@ -135,21 +165,13 @@ void loop()
   if (cur_millis >= targetTime)
   {
     targetTime += 1000;
-    ss++; // Advance second
-    if (ss == 60)
-    {
-      ss = 0;
-      mm++; // Advance minute
-      if (mm > 59)
-      {
-        mm = 0;
-        hh++; // Advance hour
-        if (hh > 23)
-        {
-          hh = 0;
-        }
-      }
-    }
+    time_t now;
+    time(&now);
+    now += gmtOffset_sec;
+    struct tm *tmLocal = localtime(&now);
+    hh = tmLocal->tm_hour;
+    mm = tmLocal->tm_min;
+    ss = tmLocal->tm_sec;
   }
 
   // Pre-compute hand degrees, x & y coords for a fast screen update

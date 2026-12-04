@@ -1,8 +1,8 @@
 # Arduino_GFX
 
-Arduino_GFX is a Arduino graphics library supporting various displays with various data bus interfaces.
+Arduino_GFX is an Arduino graphics library supporting various displays with various data bus interfaces.
 
-This library start rewrite from Adafruit_GFX, LovyanGFX, TFT_eSPI, Ucglib, and more...
+This library started rewriting Adafruit_GFX, LovyanGFX, TFT_eSPI, Ucglib, and more...
 
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/moononournation/Arduino_GFX)
 ![GitHub Release Date](https://img.shields.io/github/release-date/moononournation/Arduino_GFX)
@@ -40,7 +40,7 @@ After open the example, you can see many tabs. The first is PDQgraphicstest, the
 
 ### Using supported Dev Device
 
-If you are using below listed support dev device, simply select the Arduino_GFX_dev_device.h and uncomment the define of your dev device. E.g. if you are using LilyGo T-Deck:
+If you are using one of the below-listed supported development devices, simply select the Arduino_GFX_dev_device.h and uncomment the define for your development device. E.g. if you are using LilyGo T-Deck:
 
 ```C
 ...
@@ -64,14 +64,14 @@ If you are not using supported dev device:
 
 <summary>U8g2 Font Support</summary>
 
-[U8g2](https://github.com/olikraus/u8g2.git) provided various font type and stored in compressed format. So U8g2 font gives more UI design possibilities and still can fit in the MCU limited storage space. Using U8g2 font in Arduino_GFX simply include U8g2lib.h before Arduino_GFX_Library.h:
+[U8g2](https://github.com/olikraus/u8g2.git) provides various font types and stores them in a compressed format. So U8g2 fonts give more UI design possibilities and can fit in the MCU's limited storage space. Using U8g2 fonts in Arduino_GFX simply includes U8g2lib.h before Arduino_GFX_Library.h:
 
 ```C
 #include <U8g2lib.h>
 #include <Arduino_GFX_Library.h>
 ```
 
-And then setfont file to use:
+And then set the font file to use:
 
 ```C
 gfx->setCursor(10, 20);
@@ -159,49 +159,49 @@ bdfconv -v -f 1 -b 1 -m "0-4294967295" Cubic_11_1.013_R.bdf -o u8g2_font_cubic11
 ./bdfconv -v -f 1 -b 1 -m "0-4294967295" quan.bdf -o u8g2_font_quan7_h_cjk.h -n u8g2_font_quan7_h_cjk
 ```
 
-#### [unifont_jp-14.0.02](http://unifoundry.com/pub/unifont/unifont-14.0.02/font-builds/unifont_jp-14.0.02.bdf.gz)
+#### [unifont_jp-17.0.03](https://unifoundry.com/pub/unifont/unifont-17.0.03/font-builds/unifont_jp-17.0.03.bdf.gz)
 
-##### u8g2_font_unifont_h_utf8
+##### u8g2_font_unifont_h_chinese
 
-- Glyphs: 57389/57389
-- Size: 2,250,360
+- Glyphs: 22145/57086
+- Size: 1,023,955
 - Generation script:
 
 ```console
-bdfconv -v -f 1 -b 1 -m "0-1114111" unifont_jp-14.0.02.bdf -o u8g2_font_unifont_h_utf8.h -n u8g2_font_unifont_h_utf8
+bdfconv -v -f 1 -b 1 -m "32-127,11904-12351,19968-40959,63744-64255,65280-65376" unifont_jp-17.0.03.bdf -o u8g2_font_unifont_h_chinese.h -n u8g2_font_unifont_h_chinese
 ```
 
-##### u8g2_font_unifont_t_chinese
+##### u8g2_font_unifont_h_chinese4
 
-- Glyphs: 22145/57389
-- Size: 979,557
-- Generation script:
-
-```console
-bdfconv -v -f 1 -m "32-127,11904-12351,19968-40959,63744-64255,65280-65376" unifont_jp-14.0.02.bdf -o u8g2_font_unifont_t_chinese.h -n u8g2_font_unifont_t_chinese
-```
-
-##### u8g2_font_unifont_t_chinese4
-
-- Glyphs: 7199/57389
-- Size: 298,564
+- Glyphs: 7199/57086
+- Size: 317,506
 - Traditional Chinese common font list: <https://raw.githubusercontent.com/ButTaiwan/cjktables/master/taiwan/edu_standard_1.txt>
 - Simplified Chinese common font list: <http://zht.glyphwiki.org/font/gw1197839.source>
 - extra font list: 32-127,11904-12351,63744-64255,65280-65376
 - Generation script:
 
 ```console
-bdfconv -v -f 1 -M chinese4.list unifont_jp-14.0.02.bdf -o u8g2_font_unifont_t_chinese4.h -n u8g2_font_unifont_t_chinese4
+bdfconv -v -f 1 -b 1 -M chinese4.list unifont_jp-17.0.03.bdf -o u8g2_font_unifont_h_chinese4.h -n u8g2_font_unifont_h_chinese4
 ```
 
-##### u8g2_font_unifont_t_cjk
+##### u8g2_font_unifont_h_cjk
 
-- Glyphs: 41364/57389
-- Size: 1,704,862
+- Glyphs: 41364/57086
+- Size: 1,822,602
 - Generation script:
 
 ```console
-bdfconv -v -f 1 -m "32-127,4352-4607,11904-12255,12288-19903,19968-40943,43360-43391,44032-55203,55216-55295,63744-64255,65072-65103,65280-65519" unifont_jp-14.0.02.bdf -o u8g2_font_unifont_t_cjk.h -n u8g2_font_unifont_t_cjk
+bdfconv -v -f 1 -b 1 -m "32-127,4352-4607,11904-12255,12288-19903,19968-40943,43360-43391,44032-55203,55216-55295,63744-64255,65072-65103,65280-65519" unifont_jp-17.0.03.bdf -o u8g2_font_unifont_h_cjk.h -n u8g2_font_unifont_h_cjk
+```
+
+##### u8g2_font_unifont_h_utf8
+
+- Glyphs: 57086/57086
+- Size: 2,243,252
+- Generation script:
+
+```console
+bdfconv -v -f 1 -b 1 -m "0-1114111" unifont_jp-17.0.03.bdf -o u8g2_font_unifont_h_utf8.h -n u8g2_font_unifont_h_utf8
 ```
 
 </details>
@@ -214,7 +214,7 @@ This library is not putting speed at the first priority, but still paid much eff
 
 ### Figures
 
-Below are some figures compare with other 3 Arduino common display libraries.
+Below are some figures comparing this library with three other common Arduino display libraries.
 
 - Arduino IDE: 1.8.15
 - arduino-esp32: 1.0.6
@@ -245,8 +245,8 @@ Below are some figures compare with other 3 Arduino common display libraries.
 
 ### Why Run Fast?
 
-- No read operation. Since not all display provide read back graphic memories API, Arduino_GFX skip all read operations. It can reduce the library size footprint and sometimes reduce the operation time.
-- Tailor-made data bus classes. Arduino_GFX decouple data bus operation from display driver, it is more easy to write individual data bus class for each platform.
+- No read operations. Since not all displays provide a read-back graphics memory API, Arduino_GFX skips all read operations. It can reduce the library size footprint and sometimes reduce operation time.
+- Tailor-made data bus classes. Arduino_GFX decouples data bus operations from the display driver, making it easier to write an individual data bus class for each platform.
 
 </details>
 
@@ -262,7 +262,7 @@ Most tiny displays in hobbyist electronics world support 8-bit SPI, but some req
 
 Larger displays most likely do not support standalone SPI since it is not fast enough to refresh the full screen details. Most of them support 8-bit/16-bit Parallel interface.
 
-Some larger display require RGB + 3-bit SPI combo interface, This interface requies at most 3(9-bit SPI) + 4(CS, CD, WR, RD) + 24(RBG888) = 31 pins. Most dev board do not have enough GPIO to support this. Arduino_GFX is stick to RGB565 color, so RGB666 and RGB888 require some connection hack. E.g. RGB666 connect R5 and R6 together, B5 and B6 together to become RGB565. Then the least GPIO requirement can become 3(9-bit SPI) + 2(CD, WR) + 16(RBG565) = 21 pins. **Remember always pull down CS pin and always pull up RD pin.**
+Some larger displays require an RGB + 3-bit SPI combo interface. This interface requires at most 3(9-bit SPI) + 4(CS, CD, WR, RD) + 24(RGB888) = 31 pins. Most development boards do not have enough GPIO to support this. Arduino_GFX sticks to RGB565 color, so RGB666 and RGB888 require a connection workaround. E.g. RGB666 connects R5 and R6 together, and B5 and B6 together to become RGB565. Then the minimum GPIO requirement can become 3(9-bit SPI) + 2(CD, WR) + 16(RGB565) = 21 pins. **Remember always pull down CS pin and always pull up RD pin.**
 
 ### Currently Supported data bus [[Wiki](https://github.com/moononournation/Arduino_GFX/wiki/Data-Bus-Class)]
 
@@ -275,7 +275,7 @@ Some larger display require RGB + 3-bit SPI combo interface, This interface requ
 
 #### Note
 
-ESP32LCD8, ESP32LCD16 and ESP32RGBPanel only supported by arduino-esp32 v2.x and no longer support in v3.0.
+ESP32LCD8, ESP32LCD16 and ESP32RGBPanel are only supported by arduino-esp32 v2.x and are no longer supported in v3.0.
 
 </details>
 
@@ -335,6 +335,7 @@ ESP32LCD8, ESP32LCD16 and ESP32RGBPanel only supported by arduino-esp32 v2.x and
 - [LILYGO T-Deck](https://www.lilygo.cc/products/t-deck?bg_ref=Ts2JN05e23) [[demo video](https://youtube.com/shorts/fXKTVqjUoPM)]
 - [LILYGO T-Deck Plus](https://www.lilygo.cc/products/t-deck-plus-1?bg_ref=Ts2JN05e23)
 - [LILYGO T-Display](https://www.lilygo.cc/products/lilygo®-ttgo-t-display-1-14-inch-lcd-esp32-control-board?bg_ref=Ts2JN05e23)
+- [LILYGO T-Display-C5](https://www.lilygo.cc/products/t-display-c5?bg_ref=Ts2JN05e23)
 - [LILYGO T-Display-S3](https://www.lilygo.cc/products/t-display-s3?bg_ref=Ts2JN05e23) [[demo video](https://youtu.be/kpRC64QNQAo)]
 - [LILYGO T-Display-S3 AMOLED](https://www.lilygo.cc/products/t-display-s3-amoled?bg_ref=Ts2JN05e23) [[demo video](https://youtu.be/NvOGJAMlh1M)]
 - [LILYGO T-Display-S3 AMOLED 1.64](https://www.lilygo.cc/products/t-display-s3-amoled-1-64?bg_ref=Ts2JN05e23) [[demo video](https://youtu.be/5O3fQ1xNsrg)][[LVGL demo video](https://youtu.be/6UEaxWfxm9g)]
@@ -353,16 +354,20 @@ ESP32LCD8, ESP32LCD16 and ESP32RGBPanel only supported by arduino-esp32 v2.x and
 - [Makerfabs ESP32-S3 TFT 4.3" v1.3](https://www.makerfabs.com/esp32-s3-parallel-tft-with-touch-4-3-inch.html) [[demo video](https://youtu.be/oQ57L2gTHoo)]
 - [Odroid Go](https://www.hardkernel.com/shop/odroid-go/)
 - [seeed studio Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/)
+- [Waveshare ESP32-C5-LCD-1.47](https://www.waveshare.com/esp32-c5-lcd-1.47.htm?&aff_id=moononournation)
+- [Waveshare ESP32-C5-LCD-2.73](https://www.waveshare.com/esp32-c5-lcd-2.73.htm?&aff_id=moononournation)
+- [Waveshare ESP32-C5-Touch-LCD-2.8](https://www.waveshare.com/esp32-c5-touch-lcd-2.8.htm?&aff_id=moononournation)
 - [Waveshare ESP32-C6-LCD-1.47](https://www.waveshare.com/esp32-c6-lcd-1.47.htm?&aff_id=moononournation)
 - [Waveshare ESP32-C6-LCD-1.9](https://www.waveshare.com/esp32-c6-lcd-1.9.htm?&aff_id=moononournation)[[demo video](https://youtube.com/shorts/OryF57VqufY?feature=share)]
 - [Waveshare ESP32-S3 1.46inch Round Display Development Board](https://www.waveshare.com/esp32-s3-touch-lcd-1.46b.htm?&aff_id=moononournation) [[demo video](https://youtube.com/shorts/tqyqxdRA550)]
 - [Waveshare ESP32-S3-Touch-LCD-1.3](https://www.waveshare.com/esp32-s3-lcd-1.3.htm?&aff_id=moononournation) [[demo video](https://youtube.com/shorts/_n3qTa_nVGE)]
 - [Waveshare ESP32-S3-Touch-LCD-1.3 with case and prism cube](https://www.waveshare.com/esp32-s3-lcd-1.3.htm?sku=30559&aff_id=moononournation) [[demo video](https://youtube.com/shorts/tqyqxdRA550)]
+- [Waveshare ESP32-S3 RGB LCD Driver Board](https://www.waveshare.com/esp32-s3-lcd-driver-board.htm?&aff_id=moononournation)
 - [Waveshare ESP32-S3-Touch-LCD-2.8](https://www.waveshare.com/esp32-s3-touch-lcd-2.8.htm?&aff_id=moononournation) [[demo video](https://youtube.com/shorts/1RU_EanUgSU)
 - [Waveshare ESP32-S3-Touch-AMOLED-1.64](https://www.waveshare.com/esp32-s3-touch-amoled-1.64.htm?&aff_id=moononournation)[[demo video](https://youtube.com/shorts/aTTQ9PKgESU?feature=share)]
 - [Waveshare ESP32-S3-Touch-AMOLED-1.8](https://www.waveshare.com/esp32-s3-touch-amoled-1.8.htm?&aff_id=moononournation)[[demo video](https://youtube.com/shorts/sHjCoPSsC2Q?feature=share)]
-
 - [Waveshare ESP32-S3-Touch-AMOLED-2.41](https://www.waveshare.com/esp32-s3-touch-amoled-2.41.htm?&aff_id=moononournation)
+- [Waveshare ESP32-P4-WIFI6-Touch-LCD-10.1](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-7-8-10.1.htm?sku=33672&aff_id=moononournation)
 - [Waveshare RP2040-LCD-0.96](https://www.waveshare.com/rp2040-lcd-0.96.htm?&aff_id=moononournation)
 - [Waveshare RP2040-LCD-1.28](https://www.waveshare.com/rp2040-lcd-1.28.htm?&aff_id=moononournation)
 - [Waveshare RP2350-LCD-0.96](https://www.waveshare.com/rp2350-lcd-0.96.htm?&aff_id=moononournation)
@@ -391,6 +396,7 @@ ESP32LCD8, ESP32LCD16 and ESP32RGBPanel only supported by arduino-esp32 v2.x and
 - GC9503V 480x480 (RGB) [[demo video](https://youtube.com/shorts/hk7ZMBRCmjI)]
 - HX8347C 240x320 [[demo video](https://youtu.be/25ymuV51YQM)]
 - HX8347D 240x320 [[demo video](https://youtu.be/sv6LGkLRZjI)]
+- HX8347G 240x320
 - HX8394 720x1280 [[demo video](https://www.bilibili.com/video/BV1eNLRzaEFL)]
 - HX8352C 240x400 [[demo video](https://youtu.be/m2xWYbS3t7s)]
 - HX8357A 320x480 [[demo video](https://youtu.be/wJkLO_xCTXA)] (currently only portrait works, i.e. rotation 0 and 2)
@@ -434,10 +440,10 @@ ESP32LCD8, ESP32LCD16 and ESP32RGBPanel only supported by arduino-esp32 v2.x and
 - ST7796 320x480 [[demo video](https://youtu.be/hUL-RuG4MAQ)]
 - WEA2012 356x400 [[demo video](https://youtube.com/shorts/neDyijFrfQY)] [[LVGL demo video](https://youtube.com/shorts/z9Z_u0xg_as)]
 
-### Tobe Support Display (Sponsors can make it happen)
+### To-Be-Supported Displays (Sponsors can make it happen)
 
-- Mono display supported by co-operate with Canvas
-- Multi-color e-ink display supported by co-operate with Canvas
+- Mono displays are supported through cooperation with Canvas
+- Multi-color e-ink displays are supported through cooperation with Canvas
 
 </details>
 
@@ -458,7 +464,7 @@ ESP32LCD8, ESP32LCD16 and ESP32RGBPanel only supported by arduino-esp32 v2.x and
 
 <summary>LVGL Support</summary>
 
-### 3 LVGL demo in Library Examples
+### 3 LVGL demos in Library Examples
 
 - LvglBenchmark [[demo video](https://youtu.be/75Qx-UEgabY)]
 - LvglHelloWorld
@@ -480,7 +486,7 @@ ESP32LCD8, ESP32LCD16 and ESP32RGBPanel only supported by arduino-esp32 v2.x and
 
 <details>
 
-<summary>Using source code come from</summary>
+<summary>Using source code that comes from</summary>
 
 - <https://github.com/adafruit/Adafruit-GFX-Library.git>
 - <https://github.com/adafruit/Adafruit_ILI9341.git>
@@ -505,11 +511,11 @@ ESP32LCD8, ESP32LCD16 and ESP32RGBPanel only supported by arduino-esp32 v2.x and
 
 ## Sponsorship vs Support
 
-As you may already aware there are lack of sponsorship in this project. Convert the funding in terms of man power, it is much lower than 1 man hour per month. So don't expect too much on the support. Expecially the features not realted to my planned maker projects ;>
+As you may already be aware, there is a lack of sponsorship in this project. Converted to manpower, the funding is much lower than 1 man-hour per month. So don't expect too much support, especially for features not related to my planned maker projects ;>
 
-For the same reason, Arduino_GFX only focus on the Arduino IDE support. Any other IDE, e.g. PlatformIO, if you found an issue at that IDE but normal at Arduino IDE, please direct report to that IDE for better support.
+For the same reason, Arduino_GFX only focuses on Arduino IDE support. For other IDEs, e.g. PlatformIO, if you find an issue that works normally on the Arduino IDE, please report it to that IDE for better support.
 
-**Please use Discussions space for new hardware support or new feature request. I will direct close any non-issue issues. And I will consider report the users who insist raising duplicate issue continuously.**
+**Please use the Discussions space for new hardware support or feature requests. I will directly close any non-issue posts. I will also consider reporting users who continuously raise duplicate issues.**
 
 If you like Arduino_GFX, you can:
 
